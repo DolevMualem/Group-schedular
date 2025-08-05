@@ -1,0 +1,22 @@
+{
+  "groups": {
+    "75d7ad6a-f069-49ad-9d18-e96bebe79853": {
+      "id": "75d7ad6a-f069-49ad-9d18-e96bebe79853",
+      "name": "\u05e2\u05dc \u05d4\u05d0\u05e9 \u05e2\u05dd \u05d7\u05d1\u05e8\u05d9\u05dd",
+      "members": [
+        "Dolev"
+      ],
+      "created_at": "2025-08-03T16:40:41.359574"
+    },
+    "4d0ae62c-27ac-450b-acb4-147c1f477e8b": {
+      "id": "4d0ae62c-27ac-450b-acb4-147c1f477e8b",
+      "name": "\u05e2\u05dc \u05d4\u05d0\u05e9 \u05db\u05dc \u05d4\u05d7\u05d1\u05e8\u05d9\u05dd",
+      "members": [
+        "alice",
+        "bob",
+        "charlie"
+      ],
+      "created_at": "2025-08-03T16:50:29.025204"
+    }
+  }
+}
