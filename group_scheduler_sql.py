@@ -11,6 +11,21 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import declarative_base, sessionmaker
 from sqlalchemy.exc import IntegrityError
+import os
+
+def get_base_url():
+    """
+    Priority:
+    1) Streamlit secrets: APP_BASE_URL (מומלץ בענן)
+    2) משתנה סביבה APP_BASE_URL (למקרה שתעדיף env)
+    3) ברירת מחדל: localhost
+    """
+    if "APP_BASE_URL" in st.secrets:
+        return st.secrets["APP_BASE_URL"].rstrip("/")
+    env_url = os.getenv("APP_BASE_URL")
+    if env_url:
+        return env_url.rstrip("/")
+    return "http://localhost:8501"
 
 # =========================
 # Database setup (SQLite)
@@ -308,7 +323,8 @@ current_group_name = st.selectbox("Select group:", options=list(group_options.ke
 current_group_id = group_options[current_group_name]
 
 # Share link (local demo)
-base_url = st.text_input("App base URL (for invites):", value="http://localhost:8501")
+base_url_default = get_base_url()
+base_url = st.text_input("App base URL (for invites):", value=base_url_default)
 invite_url = f"{base_url}?group_id={current_group_id}&join=1"
 st.write("Invite link (share with friends):")
 st.code(invite_url, language="text")
